@@ -1,0 +1,573 @@
+\documentclass[12pt, a4paper, twoside,fleqn]{article}
+\usepackage[utf8]{vietnam}
+\usepackage[left=2.00cm, right=2.00cm, top=2.00cm, bottom=2.00cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{fancyhdr}
+\usepackage{hyperref, doi, cleveref}
+\usepackage[vietnamese,english]{babel}
+\usepackage{pifont}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{condition}{Condition}
+\newtheorem{remark}[theorem]{Remark}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}
+	{-3.5ex \@plus -1ex \@minus -.2ex}
+	{2.3ex \@plus.2ex}
+	{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\numberwithin{equation}{section}
+\newcommand{\condref}[1]{\hyperref[#1]{Condition~($\Delta$)}}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[CO]{\scriptsize\itshape S. Suantai, N. Petrot / Applied Mathematics Letters 24 (2011) 308--313}
+\fancyhead[RO]{\scriptsize\thepage}
+
+\fancyhead[CE]{\scriptsize\itshape S. Suantai, N. Petrot / Applied Mathematics Letters 24 (2011) 308--313}
+\fancyhead[LE]{\scriptsize\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+
+% ============================================
+
+
+\begin{document}
+	
+	\renewcommand{\proofname}{Proof}
+	
+	% --- Trang bìa ---
+	
+	
+	\begin{titlepage}
+		\pagestyle{empty}
+		\centering
+		
+		\textbf{TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG} \\
+		\textbf{KHOA TOÁN – THỐNG KÊ} \\
+		
+		\vspace{1.5cm}
+		
+		\textbf{\Large TIỂU LUẬN GIỮA KỲ} \\
+		
+		\vspace{0.5cm}
+		
+		Năm học: 2025 - 2026 \\
+		Học kỳ: 2 \\
+		
+		\vspace{1cm}
+		
+		Môn học: Soạn thảo tài liệu khoa học với \LaTeX \\
+		Mã môn học: C02045 \\
+		
+		\vspace{1cm}
+		
+		Họ và tên sinh viên thực hiện: Trần Quốc Khang \\
+		MSSV: C2400199 Mã đề: 102 \\
+		Giảng viên giảng dạy: Nguyễn Hữu Cần \\
+		
+		\vfill
+		
+		TP. Hồ Chí Minh, ngày 20 tháng 2 năm 2026
+	\end{titlepage}
+	\newpage
+	
+	
+	
+	% --- Lời cam kết ---
+	
+	
+	\pagestyle{empty}
+	\section*{Lời cam kết}
+	– Tiểu luận này được tôi biên soạn lại bằng phần mềm \LaTeX{} với mục đích hoàn thành môn học thực hành Soạn thảo tài liệu khoa học bằng \LaTeX{}, ngoài ra không còn mục đích nào khác. \\
+	– Tiểu luận này được biên soạn bằng \LaTeX{} dựa trên tài liệu sau:
+	\begin{itemize}
+		\item Tiêu đề: Existence and stability of iterative algorithms for the system of nonlinear quasi-mixed equilibrium problems
+		\item Tác giả: Suthep Suantai and Narin Petrot
+	\end{itemize}
+	\vspace{2cm}
+	\begin{flushright}
+		\begin{tabular}{c}
+			Sinh viên thực hiện \\
+			\vspace{0.5cm} \\
+			Khang \\
+			\vspace{0.5cm} \\
+			Họ và tên\\
+			Trần Quốc Khang
+		\end{tabular}
+	\end{flushright}
+	\newpage
+	
+	% --- Nội dung ---
+	\setcounter{page}{3}
+	\thispagestyle{empty}
+	
+	% Tiêu đề chính
+	\begin{flushleft}
+		{\Large \textbf{Existence and stability of iterative algorithms for the system of nonlinear quasi-mixed equilibrium problems\textsuperscript{\ding{73}}}}
+	\end{flushleft}
+	\vspace{0.2cm}
+	
+	% Tác giả
+	\noindent {\large \textbf{Suthep Suantai\textsuperscript{\hyperlink{aff:a}{a}}, Narin Petrot\textsuperscript{\hyperlink{aff:b}{b},\hyperlink{cor:star}{*}}}}
+	
+	
+	\vspace{0.3cm}
+	
+	% Học vấn
+	\noindent {\footnotesize \textbf{\hypertarget{aff:a}{$^{a}$}} \textit{Department of Mathematics, Faculty of Science, Chiang Mai University, Chiang Mai, 50200, Thailand}}\\
+	\noindent {\footnotesize \textbf{\hypertarget{aff:b}{$^{b}$}} \textit{Department of Mathematics, Faculty of Science, Naresuan University, Phitsanulok, 65000, Thailand}}
+	
+	
+	\vspace{0.3cm}
+	\noindent\rule{\textwidth}{1pt}
+	
+	
+	
+	\vspace{0.3cm}
+	
+	\section{Introduction and preliminaries}
+	
+	Let $\mathcal{H}$ be a real Hilbert space whose inner product and norm are denoted by $\langle \cdot, \cdot \rangle$ and $\|\cdot\|$, respectively. Let $\Phi_1, \Phi_2 : \mathcal{H} \times \mathcal{H} \to \mathbb{R}$ be given two bi-functions satisfying $\Phi_i(x, x) = 0$ for all $x \in \mathcal{H}, i = 1, 2$. Let $T_i : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be a nonlinear mapping for each $i = 1, 2$. In this work, let $\mathcal{CC}(\mathcal{H})$ be the family of all nonempty closed convex subsets of $\mathcal{H}$ and $C_i : \mathcal{H} \to \mathcal{CC}(\mathcal{H})$ be a point-to-set mapping which associate a nonempty closed convex set $C_i(x)$ with any element $x$ of $\mathcal{H}$, for each $i = 1, 2$. We consider the problem of finding $(x^*, y^*) \in \mathcal{H} \times \mathcal{H}$ such that $x^* \in C_1(x^*), y^* \in C_2(y^*)$ and
+		\begin{equation}\label{eq:1.1}
+			\begin{cases} 
+				\Phi_1(x^*, z) + \langle T_1(x^*, y^*), z - x^* \rangle \geq 0, & \forall z \in C_1(x^*), \\
+				\Phi_2(y^*, z) + \langle T_2(x^*, y^*), z - y^* \rangle \geq 0, & \forall z \in C_2(y^*).
+			\end{cases}
+		\end{equation}
+	
+	Since in many important problems the closed convex set $C$ also depends upon the solutions explicitly or implicitly, it is worth mentioning that the problem of type \eqref{eq:1.1} is of interest to study; see [1] for more details. Consequently, problem \eqref{eq:1.1} is called the \textit{system of nonlinear quasi-mixed equilibrium problems}.
+	
+	For each $i = 1, 2$ if the convex set $C(u)$ is of the form
+		\begin{equation}\label{eq:1.2}
+			C_i(u) = m_i(u) + C_i,
+		\end{equation}
+	where $C_i$ is a fixed closed convex set and $m_i$ is a point-to-point mapping, then problem \eqref{eq:1.1} is equivalent to finding $(x^*, y^*) \in \mathcal{H} \times \mathcal{H}$ such that $x^* - m_1(x^*) \in C_1$ and $y^* - m_2(x^*) \in C_2$ and
+		\begin{equation}\label{eq:1.3}
+			\begin{cases} 
+				\Phi_1(x^*, z) + \langle T_1(x^*, y^*), z - x^* \rangle \geq 0, & \forall z \in C_1(x^*), \\
+				\Phi_2(y^*, z) + \langle T_2(x^*, y^*), z - y^* \rangle \geq 0, & \forall z \in C_2(y^*).
+			\end{cases}
+		\end{equation}
+	
+	\vfill
+	\noindent\rule{5cm}{0.4pt}
+	
+	\vspace{0.1cm}
+	
+	
+	\begin{flushleft}
+		\scriptsize \setlength{\baselineskip}{10pt} 
+		
+		\textsuperscript{\ding{73}} Supported by the Commission on Higher Education and the Thailand Research Fund (Project No. MRG5380247).
+		
+		\hypertarget{cor:star}{\textsuperscript{*}} Corresponding author.\\
+		\textit{E-mail addresses:} \href{mailto:scmti005@chiangmai.ac.th}{scmti005@chiangmai.ac.th}(S. Suantai), \href{mailto:narinp@nu.ac.th}{ narinp@nu.ac.th}(N. Petrot).\\ [0.2cm] 
+		0893-9659/\$ -- see front matter \copyright\ 2010 Elsevier Ltd. All rights reserved.\\
+		\doi{10.1016/j.aml.2010.10.011}
+	\end{flushleft}
+
+	\newpage
+	\setcounter{page}{309}
+	\pagestyle{fancy}
+	
+	
+	A problem related to \eqref{eq:1.3} was studied by Ding et al. \cite{bib_02}. Moreover, if we set $m_1 = m_2 \equiv 0$ then problem \eqref{eq:1.3} is reduced to finding $x^*, y^* \in C_1 \times C_2$ such that
+		\begin{equation}\label{eq:1.4}
+			\begin{cases}
+				\Phi_1(x^*, z) + \langle T_1(x^*, y^*), z - x^* \rangle \geq 0, & \forall z \in C_1, \\
+				\Phi_2(y^*, z) + \langle T_2(x^*, y^*), z - y^* \rangle \geq 0, & \forall z \in C_2,
+			\end{cases}
+		\end{equation}
+	which is due to Cho and Petrot \cite{bib_03}, when $C_1 = C_2$.
+	
+	If for each $i = 1, 2$, let $S_i : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be the nonlinear mapping and $\zeta, \vartheta$ are fixed positive real numbers. Let $T_1(x, y) = \zeta S_1(y, x) + x - y$, $T_2(x, y) = \vartheta S_2(x, y) + y - x$ for all $x, y \in \mathcal{H}$ and $\Phi_i(x, z) = \psi_i(z) - \psi_i(x)$ for all $x, z \in \mathcal{H}$, where $\psi_i : \mathcal{H} \to \mathbb{R}$ is a real valued function, for each $i = 1, 2$. Then problem \eqref{eq:1.4} reduces to finding $x^*, y^* \in \mathcal{H}$ such that
+		\begin{equation}\label{eq:1.5}
+			\begin{cases}
+				\langle \zeta S_1(y^*, x^*) + x^* - y^*, z - x^* \rangle + \psi_1(z) - \psi_1(x^*) \geq 0, & \forall z \in C, \\
+				\langle \vartheta S_2(x^*, y^*) + y^* - x^*, z - y^* \rangle + \psi_2(z) - \psi_2(y^*) \geq 0, & \forall z \in C,
+			\end{cases}
+		\end{equation}
+	which is called the system of \textit{nonlinear mixed variational inequalities problems}. A special case of problem \eqref{eq:1.5}, has been studied by many authors; see [4--10] for examples. Evidently, the examples described above shown that a number of classes of variational inequalities and related optimization problems can be obtained as special cases of the system of mixed equilibrium problems \eqref{eq:1.1}.
+	
+	Motivated and inspired by these works, in this paper, we provide the existence theorem for problem \eqref{eq:1.1} and the uniqueness of solution. The stability of the iterative algorithm and some important remarks are also discussed. To do so, we need the following basic concepts and lemmas.
+	
+	\begin{definition}[\textit{Blum and Oettli \cite{bib_11}}]\label{def:1.1}
+		A real valued bi-function $\Phi : \mathcal{H} \times \mathcal{H} \to \mathbb{R}$ is said to be
+		\begin{enumerate}
+			\item[(i)] monotone if
+			\[ \Phi(x, y) + \Phi(y, x) \leq 0, \quad \forall x, y \in \mathcal{H}; \]
+			\item[(ii)] strictly monotone if
+			\[ \Phi(x, y) + \Phi(y, x) < 0, \quad \forall x, y \in \mathcal{H} \text{ with } x \neq y; \]
+			\item[(iii)] upper hemicontinuous if
+			\[ \lim_{t \to 0^+} \sup \Phi(tz + (1 - t)x, y) \leq \Phi(x, y), \quad \forall x, y, z \in \mathcal{H}. \]
+		\end{enumerate}
+	\end{definition}
+	
+	\begin{definition}\label{def:1.2}
+		A function $f : \mathcal{H} \to \mathbb{R} \cup \{+\infty\}$ is said to be lower semi-continuous at $x_0$ if for all $\alpha < f(x_0)$, there exists a constant $\beta > 0$ such that
+		\[ \alpha \leq f(x), \quad \forall x \in B(x_0, \beta), \]
+		where $B(x_0, \beta)$ denotes the ball with the center $x_0$ and the radius $\beta$, i.e.,
+		\[ B(x_0, \beta) = \{y : \|y - x_0\| \leq \beta\}. \]
+		$f$ is said to be lower semi-continuous if it is lower semi-continuous at every point of $E$.
+	\end{definition}
+	
+	\begin{lemma}[\textit{Combettes and Hirstoaga \cite{bib_12}}]\label{lem:1.3}
+		Let $C$ be a nonempty closed convex subset of $\mathcal{H}$ and $\Phi$ be a bi-function of $\mathcal{H} \times \mathcal{H}$ into $\mathbb{R}$ satisfying the following conditions:
+		\begin{itemize}
+			\item[(C1)] $\Phi$ is monotone and upper hemicontinuous;
+			\item[(C2)] $\Phi(x, \cdot)$ is convex and lower semi-continuous for each $x \in C$.
+		\end{itemize}
+		Let $\rho > 0$ be fixed. Define a mapping $J_{\Phi, \rho}^C : \mathcal{H} \to C$ as follows:
+		\[ J_{\Phi, \rho}^C(x) = \{w \in C : \rho\Phi(w, z) + \langle w - x, z - w \rangle \geq 0, \forall z \in C\}, \]
+		for all $x \in \mathcal{H}$. Then $J_{\Phi, \rho}^C$ is a single valued mapping.
+	\end{lemma}
+	
+	\begin{definition}\label{def:1.4}
+		Let $M \subset \mathcal{H} \times \mathcal{H}$ be a set-valued mapping. Then $M$ is called monotone if for any $(x_1, y_1), (x_2, y_2) \in M$,
+		\[ \langle y_1 - y_2, x_1 - x_2 \rangle \geq 0. \]
+	\end{definition}
+	
+	\begin{lemma}[\cite{bib_03}]\label{lem:1.5}
+		Let $C$ be a nonempty closed convex subset of $\mathcal{H}$. If $\Phi : \mathcal{H} \times \mathcal{H} \to \mathbb{R}$ is a monotone function, then the operator $J_{\Phi, \rho}^C$ is a non-expansive mapping, that is,
+		\[ \|J_{\Phi, \rho}^C(x) - J_{\Phi, \rho}^C(y)\| \leq \|x - y\|, \quad \forall x, y \in \mathcal{H}. \]
+	\end{lemma}
+	
+	In this paper, we are interested in the following classes of nonlinear mappings.
+	
+	\begin{definition}\label{def:1.6}
+		A mapping $T : \mathcal{H} \to \mathcal{H}$ is said to be $\nu$-strongly monotone if there exists a constant $\nu > 0$ such that
+		\[ \langle Tx - Ty, x - y \rangle \geq \nu\|x - y\|^2, \quad \forall x, y \in \mathcal{H}. \]
+	\end{definition}
+	
+	\begin{definition}\label{def:1.7}
+		A mapping $T : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ is said to be $(\tau, \sigma)$-Lipschitz if there exist constants $\tau, \sigma > 0$ such that
+		\[ \|T(x_1, y_1) - T(x_2, y_2)\| \leq \tau\|x_1 - x_2\| + \sigma\|y_1 - y_2\|, \quad \forall x_1, x_2, y_1, y_2 \in \mathcal{H}. \]
+	\end{definition}
+	
+	\section{The existence theorems}
+	
+	In this section we will provide the existence theorem for the solution of problem \eqref{eq:1.1}. We begin with an important lemma.
+	
+	\begin{lemma}\label{lem:2.1}
+		$(x^*, y^*) \in \mathcal{H} \times \mathcal{H}$ is a solution of problem \eqref{eq:1.1} if and only if
+		\begin{align*}
+			x^* &= J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)], \\
+			y^* &= J_{\Phi_2, \rho_2}^{C_2(y^*)}[y^* - \rho_2 T_2(x^*, y^*)].
+		\end{align*}
+	\end{lemma}
+	
+	\begin{proof}
+		The proof directly follows from the definitions of $J_{\Phi_1, \rho_1}^{C_1(x^*)}$ and $J_{\Phi_2, \rho_2}^{C_2(y^*)}$.
+	\end{proof}
+	
+	From Lemma~\ref{lem:2.1}, we see that the system of nonlinear quasi-mixed implicit equilibrium problems \eqref{eq:1.1} is equivalent to the fixed point problems:
+	\begin{equation}\label{eq:2.1}
+		\begin{cases}
+			x^* = (1 - \lambda)x^* + \lambda J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)] \\
+			y^* = (1 - \lambda)y^* + \lambda J_{\Phi_2, \rho_2}^{C_2(y^*)}[y^* - \rho_2 T_2(x^*, y^*)]
+		\end{cases}
+	\end{equation}
+	where $\lambda \in (0, 1)$ is a parameter. The fixed point formulation \eqref{eq:2.1} enables us to suggest the following iterative scheme.
+	
+	\paragraph{Algorithm (I).}\label{alg:algorithm1}
+	Let $\rho_1, \rho_2$ be fixed positive constants. For given $(x_0, y_0) \in \mathcal{H} \times \mathcal{H}$. Define $\{(x_n, y_n)\} \subset \mathcal{H} \times \mathcal{H}$ by
+	\begin{equation}\label{eq:2.2}
+		\begin{cases}
+			x_{n+1} = (1 - \lambda)x_n + \lambda J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)], \\
+			y_{n+1} = (1 - \lambda)y_n + \lambda J_{\Phi_2, \rho_2}^{C_2(y_n)}[y_n - \rho_2 T_2(x_n, y_n)],
+		\end{cases}
+	\end{equation}
+	where $\lambda \in (0, 1)$ is a fixed parameter.
+	
+	Of course, we will use \nameref{alg:algorithm1} as a tool for obtaining our main result, that is, the existence theorem solutions to problem \eqref{eq:1.1}. To do this, from now on, we will assume the following condition:
+	
+	\begin{condition}[$\Delta$]\label{cond:Delta}
+		For each $i = 1, 2$ there exists $\eta_i > 0$ such that
+		\[
+		\|J_{\Phi_i, \rho_i}^{C_i(u)}z - J_{\Phi_i, \rho_i}^{C_i(v)}z\| \leq \eta_i\|u - v\|, \quad \forall u, v, z \in \mathcal{H}.
+		\]
+	\end{condition}
+	
+	
+	
+	\begin{remark}\label{rem:2.2}
+		Let $C$ be a closed convex subset of $\mathcal{H}$. It is clear that \condref{cond:Delta} is satisfied for the case $C(u) = C$ for all $u \in \mathcal{H}$, with $\eta = 0$. We also remark that \condref{cond:Delta} is true for the case $C(u) = m(u) + C$, as defined by \eqref{eq:1.2} when $m$ is a $\mu$-Lipschitz continuous and the function $\Phi$ satisfies $\Phi(x - y, z) = \Phi(x, z - y)$ for all $x, y, z \in C$. Indeed, for each $u, z \in \mathcal{H}$ we observe that
+		\begin{equation}\label{eq:2.3}
+			J_{\Phi, \rho}^{C(u)}z = J_{\Phi, \rho}^{m(u)+C} z = m(u) + J_{\Phi, \rho}^C[z - m(u)].
+		\end{equation}
+		It follows that
+		\begin{align*}
+			\|J_{\Phi, \rho}^{C(u)}z - J_{\Phi, \rho}^{C(v)}z\| &= \|m(u) + J_{\Phi, \rho}^C[z - m(u)] - m(v) - J_{\Phi, \rho}^C[z - m(v)]\| \\
+			&\leq \|m(u) - m(v)\| + \|J_{\Phi, \rho}^C[z - m(u)] - J_{\Phi, \rho}^C[z - m(v)]\| \\
+			&\leq 2\|m(u) - m(v)\| \leq 2\mu\|u - v\|,
+		\end{align*}
+		this shows that \condref{cond:Delta} holds for $\eta = 2\mu$.
+	\end{remark}
+	
+	
+	
+	\begin{theorem}\label{thm:2.3}
+		For each $i = 1, 2$, let $\Phi_i : \mathcal{H} \times \mathcal{H} \to \mathbb{R}$ be a monotone function and $C_i : \mathcal{H} \to \mathcal{CC}(\mathcal{H})$. Let $T_1 : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be a $\nu_1$-strongly monotone with respect to the first argument and $(\tau_1, \sigma_1)$-Lipschitz mapping and $T_2 : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be a $\nu_2$-strongly monotone with respect to the second argument and $(\tau_2, \sigma_2)$-Lipschitz mapping. Suppose that there are positive real numbers $\rho_1, \rho_2$ which satisfy the following condition:
+		\begin{equation}\label{eq:2.4}
+			\begin{cases}
+				(1 - 2\rho_1 \nu_1 + \rho_1^2 \tau_1^2)^{1/2} + \rho_2 \tau_2 < 1 - \eta_1,\\
+				(1 - 2\rho_2 \nu_2 + \rho_2^2 \tau_2^2)^{1/2} + \rho_1 \sigma_1 < 1 - \eta_2.
+			\end{cases}
+		\end{equation}
+		Then the set of solution of problem \eqref{eq:1.1} is a singleton.
+	\end{theorem}
+	
+	
+	
+	\begin{proof}
+		Since $J_{\Phi_1, \rho_1}^{C_1}$ and $J_{\Phi_2, \rho_2}^{C_2}$ are non-expansive mappings, we have the following estimate:
+		\begin{align}
+			\|x_{n+1} - x_n\| &\leq (1 - \lambda)\|x_n - x_{n-1}\| + \lambda\|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)] \nonumber \\
+			&\quad - J_{\Phi_1, \rho_1}^{C_1(x_{n-1})}[x_{n-1} - \rho_1 T_1(x_{n-1}, y_{n-1})]\| \nonumber \\
+			&\leq (1 - \lambda)\|x_n - x_{n-1}\| + \lambda\|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)] \nonumber \\
+			&\quad - J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_{n-1} - \rho_1 T_1(x_{n-1}, y_{n-1})]\| \nonumber \\
+			&\quad + \lambda\|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_{n-1} - \rho_1 T_1(x_{n-1}, y_{n-1})] \nonumber \\
+			&\quad - J_{\Phi_1, \rho_1}^{C_1(x_{n-1})}[x_{n-1} - \rho_1 T_1(x_{n-1}, y_{n-1})]\| \nonumber \\
+			&\leq (1 - \lambda(1 - \eta_1))\|x_n - x_{n-1}\| + \lambda\|x_n - x_{n-1} - \rho_1[T_1(x_n, y_n) - T_1(x_{n-1}, y_n)]\| \nonumber \\
+			&\quad + \lambda \rho_1 \|T_1(x_{n-1}, y_n) - T_1(x_{n-1}, y_{n-1})\|.
+			\label{eq:2.5}
+		\end{align}
+		Since for each $w \in \mathcal{H}$ the mapping $T_1(\cdot, w) : \mathcal{H} \to \mathcal{H}$ is a $\nu_1$-strongly monotone, and the mapping $T_1(w, \cdot) : \mathcal{H} \to \mathcal{H}$ is a $\tau_1$-Lipschitz, we obtain
+		\begin{align}
+			\|x_n - x_{n-1} &- \rho_1[T_1(x_n, y_n) - T_1(x_{n-1}, y_n)]\|^2 = \|x_n - x_{n-1}\|^2 \nonumber \\
+			&- 2\rho_1 \langle x_n - x_{n-1}, T_1(x_n, y_n) - T_1(x_{n-1}, y_n) \rangle \nonumber \\
+			&+ \rho_1^2 \|T_1(x_n, y_n) - T_1(x_{n-1}, y_n)\|^2 \nonumber \\
+			&\leq \|x_n - x_{n-1}\|^2 - 2\rho_1 \nu_1\|x_n - x_{n-1}\|^2 + \rho_1^2 \tau_1^2 \|x_n - x_{n-1}\|^2 \nonumber \\
+			&= (1 - 2\rho_1 \nu_1 + \rho_1^2 \tau_1^2)\|x_n - x_{n-1}\|^2,
+			\label{eq:2.6}
+		\end{align}
+		and
+		\begin{equation}\label{eq:2.7}
+			\|T_1(x_{n-1}, y_n) - T_1(x_{n-1}, y_{n-1})\| \leq \sigma_1 \|y_n - y_{n-1}\|.
+		\end{equation}
+		Consequently, from \eqref{eq:2.5}--\eqref{eq:2.7}, we have
+		\begin{align}
+			\|x_{n+1} - x_n\| &\leq (1 - \lambda(1 - \eta_1))\|x_n - x_{n-1}\| + \lambda(1 - 2\rho_1 \nu_1 + \rho_1^2 \tau_1^2)^{1/2} \|x_n - x_{n-1}\| \nonumber \\
+			&\quad + \lambda \rho_1 \sigma_1 \|y_n - y_{n-1}\| \nonumber \\
+			&= (1 - \lambda(1 - (\eta_1 + \theta_1)))\|x_n - x_{n-1}\| + \lambda \rho_1 \sigma_1 \|y_n - y_{n-1}\|,
+			\label{eq:2.8}
+		\end{align}
+		where $\theta_1 = (1 - 2\rho_1 \nu_1 + \rho_1^2 \tau_1^2)^{1/2}$.
+		
+		Similarly, we have the following inequality
+		\begin{equation}\label{eq:2.9}
+			\|y_{n+1} - y_n\| \leq (1 - \lambda(1 - (\eta_2 + \theta_2)))\|y_n - y_{n-1}\| + \lambda \rho_2 \tau_2 \|x_n - x_{n-1}\|,
+		\end{equation}
+		where $\theta_2 = (1 - 2\rho_2 \nu_2 + \rho_2^2 \sigma_2^2)^{1/2}$.
+		
+		Consequently, from \eqref{eq:2.8} and \eqref{eq:2.9}, we have
+		\begin{equation}\label{eq:2.10}
+			\|x_{n+1} - x_n\| + \|y_{n+1} - y_n\| \leq \max\{\kappa_1, \kappa_2\}(\|x_n - x_{n-1}\| + \|y_n - y_{n-1}\|),
+		\end{equation}
+		where
+		\begin{equation}\label{eq:2.11}
+			\kappa_1 = 1 - \lambda[1 - (\eta_1 + \theta_1 + \rho_2 \tau_2)], \quad \kappa_2 = 1 - \lambda[1 - (\eta_2 + \theta_2 + \rho_1 \sigma_1)].
+		\end{equation}
+		Now, define the norm $\|\cdot\|_+$ on $\mathcal{H} \times \mathcal{H}$ by
+		\[
+		\|(x, y)\|_+ = \|x\| + \|y\|, \quad \forall (x, y) \in \mathcal{H} \times \mathcal{H}.
+		\]
+		Notice that $(\mathcal{H} \times \mathcal{H}, \|\cdot\|_+)$ is a Banach space and
+		\begin{equation}\label{eq:2.12}
+			\|(x_{n+1}, y_{n+1}) - (x_n, y_n)\|_+ \leq \max\{\kappa_1, \kappa_2\}\|(x_n, y_n) - (x_{n-1}, y_{n-1})\|_+.
+		\end{equation}
+		By condition \eqref{eq:2.4}, we see that $\kappa := \max\{\kappa_1, \kappa_2\} < 1$. Write $a_n := (x_n, y_n)$. From \eqref{eq:2.12} we have
+		\begin{equation}\label{eq:2.13}
+			\|a_{n+1} - a_n\|_+ \leq \kappa^n \|a_1 - a_0\|_+,
+		\end{equation}
+		for all $n \geq 1$. Hence, for any $m \geq n > 1$, it follows that
+		\begin{equation}\label{eq:2.14}
+			\|a_m - a_n\|_+ \leq \sum_{i=n}^{m-1} \|a_{i+1} - a_i\|_+ \leq \sum_{i=n}^{m-1} \kappa^i \|a_1 - a_0\|_+.
+		\end{equation}
+		Since $\kappa < 1$, it follows from \eqref{eq:2.14} that $\|a_m - a_n\|_+ \to 0$ as $n \to \infty$ and hence $\{a_n\}$ is a Cauchy sequence in $(\mathcal{H} \times \mathcal{H}, \|\cdot\|_+)$. Consequently, there exists $(x^*, y^*) \in \mathcal{H} \times \mathcal{H}$ such that $(x_n, y_n) \to (x^*, y^*)$ as $n \to \infty$.
+		
+		Now we show that $(x^*, y^*)$ is a solution of problem \eqref{eq:1.1}. In fact, by \condref{cond:Delta}, we note that
+		\begin{align}
+			&\|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)] - J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)]\| \nonumber \\
+			&\leq \|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)] - J_{\Phi_1, \rho_1}^{C_1(x_n)}[x^* - \rho_1 T_1(x^*, y^*)]\| \nonumber \\
+			&\quad + \|J_{\Phi_1, \rho_1}^{C_1(x_n)}[x^* - \rho_1 T_1(x^*, y^*)] - J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)]\| \nonumber \\
+			&\leq \|x_n - x^* - \rho_1(T_1(x_n, y_n) - T_1(x^*, y^*))\| + \eta_1 \|x_n - x^*\| \nonumber \\
+			&\leq [(2 + \rho_1 \tau_1 + \eta_1)\|x_n - x^*\| + \rho_1 \sigma_1 \|y_n - y^*\|] \longrightarrow 0 \quad \text{as } n \to \infty.
+			\label{eq:2.15}
+		\end{align}
+	\end{proof}
+	
+	
+	
+	And, similarly,
+		\begin{equation}\label{eq:2.16}
+			\|J_{\Phi_2, \rho_2}^{C_2(y_n)}[y_n - \rho_2 T_2(x_n, y_n)] - J_{\Phi_2, \rho_2}^{C_2(y^*)}[y^* - \rho_2 T_2(x^*, y^*)]\| \longrightarrow 0 \quad \text{as } n \to \infty.
+		\end{equation}
+	Using \eqref{eq:2.15} and \eqref{eq:2.16}, from the definition of $\{x_n\}$ and $\{y_n\}$, we have
+	\begin{align*}
+		x^* &= J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)] \in C_1(x^*), \\
+		y^* &= J_{\Phi_2, \rho_2}^{C_2(y^*)}[y^* - \rho_2 T_2(x^*, y^*)] \in C_2(y^*).
+	\end{align*}
+	Thus, by Lemma~\ref{lem:2.1}, we conclude that $(x^*, y^*)$ is a solution for problem \eqref{eq:1.1}.
+	
+	Next, assume that there also exists $(u^*, v^*) \in \mathcal{H} \times \mathcal{H}$ such that $u^* \in C_1(u^*), v^* \in C_2(v^*)$ and
+	\begin{align*}
+		u^* &= J_{\Phi_1, \rho_1}^{C_1(u^*)}[u^* - \rho_1 T_1(u^*, v^*)], \\
+		v^* &= J_{\Phi_2, \rho_2}^{C_2(v^*)}[v^* - \rho_2 T_2(u^*, v^*)].
+	\end{align*}
+	Using the same lines as obtaining \eqref{eq:2.12}, we know that
+		\begin{equation}\label{eq:2.17}
+			\|(x^* - u^*, y^* - v^*)\|_+ \leq \kappa\|(x^* - u^*, y^* - v^*)\|_+.
+		\end{equation}
+	Since, $\kappa < 1$, we must have $x^* = u^*$ and $y^* = v^*$. Hence, the set of solution of problem \eqref{eq:1.1} is a singleton. This completes the proof.
+	
+	
+	\begin{remark}\label{rem:2.4}
+		Theorem~\ref{thm:2.3} not only gives the conditions for the existence solution of problem \eqref{eq:1.1} but also provide the algorithm to find such a solution for any initial vector $(x_0, y_0) \in \mathcal{H} \times \mathcal{H}$. In fact, by proceeding along the same lines as in Theorem~\ref{thm:2.3}, one can also show that the sequences $\{(x_n, y_n)\}$, defined by following Mann type perturbed iterative algorithm (MTA),
+		\begin{equation}\label{eq:2.18}
+			\begin{cases}
+				x_{n+1} = (1 - \alpha_n)x_n + \alpha_n J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)], \\
+				y_{n+1} = (1 - \alpha_n)y_n + \alpha_n J_{\Phi_2, \rho_2}^{C_2(y_n)}[y_n - \rho_2 T_2(x_n, y_n)],
+			\end{cases}
+		\end{equation}
+		converges strongly to the unique solution of problem \eqref{eq:1.1}, when $\{\alpha_n\}$ is a sequence of real numbers such that $\alpha_n \in (0, 1)$ and $\sum_{n=0}^{\infty} \alpha_n = \infty$.
+	\end{remark}
+	
+	Let $C$ be a fixed closed convex subset of a Hilbert space $\mathcal{H}$. If $C_1(u) = C_2(u) = C$ for all $u \in \mathcal{H}$, we have the following result.
+	
+	\begin{theorem}\cite{bib_03}\label{thm:2.5}
+		For each $i = 1, 2$, let $\Phi_i : \mathcal{H} \times \mathcal{H} \to \mathbb{R}$ be a monotone function and $C_i : \mathcal{H} \to \mathcal{CC}(\mathcal{H})$. Let $T_1 : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be $\nu_1$-strongly monotone with respect to the first argument and $(\tau_1, \sigma_1)$-Lipschitz mapping and $T_2 : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be $\nu_2$-strongly monotone with respect to the second argument and $(\tau_2, \sigma_2)$-Lipschitz mapping. Suppose that there are positive real numbers $\rho_1, \rho_2$ which satisfy the following condition:
+		\begin{equation}\label{eq:2.19}
+			\begin{cases}
+				(1 - 2\rho_1 \nu_1 + \rho_1^2 \tau_1^2)^{1/2} + \rho_2 \tau_2 < 1, \\
+				(1 - 2\rho_2 \nu_2 + \rho_2^2 \tau_2^2)^{1/2} + \rho_1 \sigma_1 < 1.
+			\end{cases}
+		\end{equation}
+		Then the set of solution of problem \eqref{eq:1.1} is a singleton.
+	\end{theorem}
+	
+	\begin{proof}
+		The result is followed immediately from Remark~\ref{rem:2.2} and Theorem~\ref{thm:2.3}.
+	\end{proof}
+	
+	\section{Stability analysis}
+	
+	In this section, we will study stability of the Mann type perturbed iterative algorithm \eqref{eq:2.18}. Firstly, in view of fixed point formulation \eqref{eq:2.1}, the following remark is clear.
+	
+	\begin{remark}\label{rem:3.1}
+		Let $(x, y) \in \mathcal{H} \times \mathcal{H}$. Then $(x, y)$ is a solution of problem \eqref{eq:1.1} if and only if there exist positive real numbers $\rho_1, \rho_2$ such that $(x, y)$ is a fixed point of the map $G_{\rho_1, \rho_2} : \mathcal{H} \times \mathcal{H} \to \mathcal{H} \times \mathcal{H}$ defined by
+		\begin{equation}\label{eq:3.1}
+			G_{\rho_1, \rho_2}(x, y) = (A_{\rho_1}(x, y), B_{\rho_2}(x, y)), \quad \forall(x, y) \in \mathcal{H} \times \mathcal{H},
+		\end{equation}
+		where $A_{\rho_1}, B_{\rho_2} : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ are defined by
+		\begin{align*}
+			A_{\rho_1}(x, y) &= (1 - \lambda)x + \lambda J_{\Phi_1, \rho_1}^{C_1(x)}[x - \rho_1 T_1(x, y)] \\
+			B_{\rho_2}(x, y) &= (1 - \lambda)y + \lambda J_{\Phi_2, \rho_2}^{C_2(y)}[y - \rho_2 T_2(x, y)],
+		\end{align*}
+		where $\lambda \in (0, 1)$ is a fixed constant.
+	\end{remark}
+	
+	Using the idea as in Theorem~\ref{thm:2.3}, we have another version for the existence solution of problem \eqref{eq:1.1}.
+	
+	\begin{theorem}\label{thm:3.2}
+		Assume that all assumptions of Theorem~\ref{thm:2.3} hold. Then the mapping $G_{\rho_1, \rho_2}$, which is defined as in \eqref{eq:3.1}, has a unique fixed point.
+	\end{theorem}
+	
+	Now we give a definition, which can be viewed as an extension of the concept of stability of iteration procedure given by Harder and Hick \cite{bib_13}.
+	
+	\begin{definition}[\cite{bib_14}]\label{def:3.3}
+		Let $\mathcal{H}$ be a Hilbert space and let $A, B : \mathcal{H} \times \mathcal{H} \to \mathcal{H}$ be nonlinear mappings. Let $G : \mathcal{H} \times \mathcal{H} \to \mathcal{H} \times \mathcal{H}$ be defined as $G(x, y) = (A(x, y), B(x, y))$ for any $(x, y) \in \mathcal{H} \times \mathcal{H}$, and let $(x_0, y_0) \in \mathcal{H} \times \mathcal{H}$. Assume that $(x_{n+1}, y_{n+1}) = f(G, x_n, y_n)$ defines an iteration procedure which yields a sequence of $\{(x_n, y_n)\}$ in $\mathcal{H} \times \mathcal{H}$. Suppose that $F(G) = \{(x, y) \in \mathcal{H} \times \mathcal{H} : G(x, y) = (x, y)\} \neq \emptyset$ and $\{(x_n, y_n)\}$ converges to some $(x^*, y^*) \in F(G)$. Let $\{(u_n, v_n)\}$ be an arbitrary sequence in $\mathcal{H} \times \mathcal{H}$ and $\varepsilon_n = \|(u_n, v_n) - f(G, x_n, y_n)\|$, for all $n \geq 0$. If $\lim_{n\to\infty} \varepsilon_n = 0$ implies that $\lim_{n\to\infty}(u_n, v_n) = (x^*, y^*)$, then the iterative procedure $\{(x_n, y_n)\}$ is said to be $G$-stable or stable with respect to $G$.
+	\end{definition}
+	
+	
+	
+	
+	\begin{theorem}\label{thm:3.4}
+		Assume that all conditions of Theorem~\ref{thm:3.2} hold. Let $\{(u_n, v_n)\}$ be an arbitrary sequence in $\mathcal{H} \times \mathcal{H}$ and define $\{\delta_n\} \subset [0,\infty)$ by
+		\begin{equation}\label{eq:3.2}
+			\delta_n = \|(u_{n+1}, v_{n+1}) - (C_n, D_n)\|_+,
+		\end{equation}
+		where
+		\begin{equation}\label{eq:3.3}
+			\begin{cases}
+				C_n = (1 - \alpha_n)x_n + \alpha_n J_{\Phi_1, \rho_1}^{C_1(x_n)}[x_n - \rho_1 T_1(x_n, y_n)], \\
+				D_n = (1 - \alpha_n)y_n + \alpha_n J_{\Phi_2, \rho_2}^{C_2(y_n)}[y_n - \rho_2 T_2(x_n, y_n)],
+			\end{cases}
+		\end{equation}
+		where $(x_n, y_n)$ is defined in \eqref{eq:2.18}, for each $n \in \mathbb{N}$. If $G_{\rho_1, \rho_2}$ is defined as in \eqref{eq:3.1} then the iterative procedure \eqref{eq:2.18} is $G_{\rho_1, \rho_2}$-stable.
+	\end{theorem}
+	
+	\begin{proof}
+		Assume that $\lim_{n\to\infty} \delta_n = 0$. Let $(x^*, y^*)$ be the unique fixed point of the mapping $G_{\rho_1, \rho_2}$, this means,
+		\begin{align*}
+			x^* &= J_{\Phi_1, \rho_1}^{C_1(x^*)}[x^* - \rho_1 T_1(x^*, y^*)] \\
+			y^* &= J_{\Phi_2, \rho_2}^{C_2(y^*)}[y^* - \rho_2 T_2(x^*, y^*)].
+		\end{align*}
+		Now from \eqref{eq:3.2} and \eqref{eq:3.3}, we have
+		\begin{equation}\label{eq:3.4}
+			\|(u_{n+1}, v_{n+1}) - (x^*, y^*)\|_+ \leq \delta_n + \|C_n - x^*\| + \|D_n - y^*\|.
+		\end{equation}
+		Notice that $(C_n, D_n) = \{(x_{n+1}, y_{n+1})\}$ for each $n \in \mathbb{N}$, which implies that $\lim_{n\to\infty} C_n = x^*$ and $\lim_{n\to\infty} D_n = y^*$. Using this one and the assumption $\lim_{n\to\infty} \delta_n = 0$, in view of \eqref{eq:3.4}, we have $\lim_{n\to\infty}(u_{n+1}, v_{n+1}) = (x^*, y^*)$. This completes the proof.
+	\end{proof}
+	
+	\begin{remark}\label{rem:3.5}
+		It is worth noting that for a suitable and appropriate choice of the operators $T_1, T_2, \Phi_1, \Phi_2$ and point-to-set mappings $C_1, C_2$, one can obtain a large number of various classes of variational inequalities. This means that problem \eqref{eq:1.1} is quite general and unifying.
+	\end{remark}
+	
+	
+	
+	
+	
+	\begin{thebibliography}{99}
+		
+		\small
+		
+		\bibitem{bib_01} M.A. Noor, Generalized set-valued mixed nonlinear quasi variational inequalities, Korean J. Comput. Appl. Math. 5 (1) (1998) 73--89.
+		
+		\bibitem{bib_02} K. Ding, W.Y. Yan, N.J. Huang, A new system of generalized nonlinear relaxed cocoercive variational inequalities, J. Inequal. Appl. (2006) 1--14. Article ID 40591.
+		
+		\bibitem{bib_03} Y.J. Cho, N. Petrot, On the system of nonlinear mixed implicit equilibrium problems in Hilbert spaces, J. Inequal. Appl. (2010) 1--12. \doi{10.1155/2010/437976}. Article ID 437976.
+		
+		\bibitem{bib_04} R.P. Agarwal, Y.J. Cho, J. Li, N.J. Huang, Stability of iterative procedures with errors approximating common fixed points for a couple of quasi-contractive mappings in q-uniformly smooth Banach spaces, J. Math. Anal. Appl. 272 (2) (2002) 435--447.
+		
+		\bibitem{bib_05} S.S. Chang, H.W. Joseph Lee, C.K. Chan, Generalized system for relaxed cocoercive variational inequalities in Hilbert spaces, Appl. Math. Lett. 20 (2007) 329--334.
+		
+		\bibitem{bib_06} Y.J. Cho, Y.P. Fang, N.J. Huang, H.J. Hwang, Algorithms for systems of nonlinear variational inequalities, J. Korean Math. Soc. 41 (3) (2004) 489--499.
+		
+		\bibitem{bib_07} Z. He, F. Gu, Generalized system for relaxed cocoercive mixed variational inequalities in Hilbert spaces, Appl. Math. Comput. 214 (2009) 26--30.
+		
+		\bibitem{bib_08} R.U. Verma, Projection methods, algorithms, and a new system of nonlinear variational inequalities, Comput. Math. Appl. 41 (2001) 1025--1031.
+		
+		\bibitem{bib_09} R.U. Verma, Generalized system for relaxed cocoercive variational inequalities and its projection methods, J. Optim. Theory Appl. 121 (2004) 203--210.
+		
+		\bibitem{bib_10} R.U. Verma, General convergence analysis for two-step projection methods and application to variational problems, Appl. Math. Lett. 18 (2005) 1286--1292.
+		
+		\bibitem{bib_11} E. Blum, W. Oettli, From optimization and variational inequalities to equilibrium problems, Math. Student 63 (1994) 123--145.
+		
+		\bibitem{bib_12} P.L. Combettes, S.A. Hirstoaga, Equilibrium programming in Hilbert spaces, J. Nonlinear Convex Anal. 6 (2005) 117--136.
+		
+		\bibitem{bib_13} A.M. Harder, T.L. Hick, Stability results for fixed-point iteration procedures, Math. Japonica 33 (5) (1998) 693--706.
+		
+		\bibitem{bib_14} K.R. Kazmi, F.A. Khan, Iterative approximation of a unique solution of a system of variational-like inclusions in real q-uniformly smooth Banach spaces, Nonlinear Anal. 67 (3) (2007) 917--929.
+	\end{thebibliography}
+	
+	
+\end{document}

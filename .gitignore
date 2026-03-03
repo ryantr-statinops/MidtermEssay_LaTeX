@@ -1,0 +1,27 @@
+# File PDF (không bao giờ commit file này)
+*.pdf
+
+# File tạm thời khi biên dịch
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.lof
+*.lot
+*.bcf
+*.run.xml
+
+# File nén và backup
+*.zip
+*.tar.gz
+*.bak
+*.swp
+*~
+
+# Thư mục build (nếu bạn dùng)
+_build/

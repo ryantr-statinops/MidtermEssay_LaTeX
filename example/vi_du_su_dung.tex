@@ -1,0 +1,324 @@
+\documentclass[12pt, a4paper, twoside, fleqn]{article}
+
+% ============================================================
+% PACKAGE DECLARATIONS
+% ============================================================
+\usepackage[utf8]{vietnam}
+\usepackage[left=2.00cm, right=2.00cm, top=2.00cm, bottom=2.00cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{fancyhdr}
+\usepackage{doi, cleveref}
+\usepackage[vietnamese,english]{babel}
+\usepackage{pifont}
+\usepackage{titling}
+\usepackage{hyperref}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+
+% ============================================================
+% THEOREM ENVIRONMENTS
+% ============================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Định lý}[section]
+\newtheorem{lemma}[theorem]{Bổ đề}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Định nghĩa}
+\newtheorem{example}[theorem]{Ví dụ}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Nhận xét}
+
+% ============================================================
+% SECTION FORMATTING
+% ============================================================
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}
+	{-3.5ex \@plus -1ex \@minus -.2ex}
+	{2.3ex \@plus.2ex}
+	{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\numberwithin{equation}{section}
+
+% ============================================================
+% HEADER AND FOOTER SETUP
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[CO]{\scriptsize\itshape N.V.A / Tạp chí Toán học 24 (2025) 1--10}
+\fancyhead[RO]{\scriptsize\thepage}
+
+\fancyhead[CE]{\scriptsize\itshape N.V.A / Tạp chí Toán học 24 (2025) 1--10}
+\fancyhead[LE]{\scriptsize\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+% ============================================================
+% TITLE FORMATTING
+% ============================================================
+\pretitle{\begin{flushleft}\Large\bfseries}
+\posttitle{\end{flushleft}\vspace{0.2cm}}  
+
+\title{Nghiên cứu về tính liên tục của hàm số\textsuperscript{\ding{73}}}
+
+\preauthor{\begin{flushleft}\large\bfseries} 
+\postauthor{\end{flushleft}}
+
+\author{Nguyễn Văn A\textsuperscript{\protect\hyperlink{aff:a}{a},\protect\hyperlink{cor:star}{*}}}
+
+\predate{}
+\postdate{}
+\date{}
+
+% ============================================================
+% DOCUMENT BEGIN
+% ============================================================
+\begin{document}
+	
+	\renewcommand{\proofname}{Chứng minh}
+	
+	% ========================================================
+	% TRANG BÌA
+	% ========================================================
+	\begin{titlepage}
+		\pagestyle{empty}
+		\centering
+		
+		\textbf{TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG} \\
+		\textbf{KHOA TOÁN – THỐNG KÊ} \\
+		
+		\vspace{1.5cm}
+		
+		\textbf{\Large TIỂU LUẬN GIỮA KỲ} \\
+		
+		\vspace{0.5cm}
+		
+		Năm học: 2025 - 2026 \\
+		Học kỳ: 2 \\
+		
+		\vspace{1cm}
+		
+		Môn học: Soạn thảo tài liệu khoa học với \LaTeX \\
+		Mã môn học: C02045 \\
+		
+		\vspace{1cm}
+		
+		Họ và tên sinh viên thực hiện: Nguyễn Văn A \\
+		MSSV: C2400001 \quad Mã đề: 101 \\
+		Giảng viên giảng dạy: TS. Nguyễn Văn B \\
+		
+		\vfill
+		
+		TP. Hồ Chí Minh, ngày 15 tháng 3 năm 2026
+	\end{titlepage}
+	\newpage
+	
+	% ========================================================
+	% LỜI CAM KẾT
+	% ========================================================
+	\pagestyle{empty}
+	\section*{Lời cam kết}
+	– Tiểu luận này được tôi biên soạn lại bằng phần mềm \LaTeX{} với mục đích hoàn thành môn học thực hành \textit{Soạn thảo tài liệu khoa học bằng} \LaTeX{}, ngoài ra không còn mục đích nào khác. \\
+	– Tiểu luận này được biên soạn bằng \LaTeX{} dựa trên tài liệu sau:
+	
+	\begin{itemize}
+		\item Tiêu đề: Giải tích I - Giới hạn và liên tục
+		\item Tác giả: Nguyễn Đình Trí
+		\item Nguồn: NXB Đại học Quốc gia TP.HCM, 2015
+	\end{itemize}
+	
+	\vspace{2cm}
+	
+	\begin{flushright}
+		\begin{tabular}{c}
+			Sinh viên thực hiện \\
+			\vspace{0.5cm} \\
+			(Ký và ghi rõ họ tên) \\
+			\vspace{0.5cm} \\
+			Họ và tên\\
+			Nguyễn Văn A
+		\end{tabular}
+	\end{flushright}
+	\newpage
+	
+	% ========================================================
+	% NỘI DUNG CHÍNH
+	% ========================================================
+	\thispagestyle{empty}
+	
+	\maketitle
+	
+	\vspace{0.3cm}
+	
+	\noindent {\footnotesize \textbf{\hypertarget{aff:a}{$^{a}$}} \textit{Khoa Toán - Thống kê, Trường Đại học Tôn Đức Thắng, TP. Hồ Chí Minh, Việt Nam}}
+	
+	\vspace{0.3cm}
+	\noindent\rule{\textwidth}{1pt}
+	
+	\vspace{0.3cm}
+	
+	% ========================================================
+	% PHẦN 1: GIỚI THIỆU
+	% ========================================================
+	\section{Giới thiệu}
+	
+	Khái niệm hàm liên tục là một trong những khái niệm cơ bản và quan trọng nhất trong giải tích toán học. Tính liên tục của hàm số có nhiều ứng dụng trong thực tế và là nền tảng cho nhiều lý thuyết toán học cao cấp hơn.
+	
+	Trong bài báo này, chúng tôi nghiên cứu các tính chất cơ bản của hàm liên tục và một số định lý quan trọng liên quan. Đặc biệt, chúng tôi tập trung vào định lý giá trị trung gian và các ứng dụng của nó.
+	
+	% ========================================================
+	% PHẦN 2: ĐỊNH NGHĨA VÀ TÍNH CHẤT CÔ BẢN
+	% ========================================================
+	\section{Định nghĩa và tính chất cơ bản}
+	
+	\subsection{Định nghĩa hàm liên tục}
+	
+	\begin{definition}\label{def:continuous}
+		Cho hàm số $f: D \to \mathbb{R}$ và điểm $x_0 \in D$. Hàm số $f$ được gọi là \textbf{liên tục} tại $x_0$ nếu:
+		\begin{equation}\label{eq:continuous}
+			\lim_{x \to x_0} f(x) = f(x_0)
+		\end{equation}
+		
+		Nói cách khác, với mọi $\varepsilon > 0$, tồn tại $\delta > 0$ sao cho:
+		\begin{equation}\label{eq:epsilon-delta}
+			|x - x_0| < \delta \Rightarrow |f(x) - f(x_0)| < \varepsilon
+		\end{equation}
+	\end{definition}
+	
+	\begin{remark}\label{rem:continuous}
+		Định nghĩa \ref{def:continuous} có thể hiểu theo nghĩa trực quan: hàm số liên tục tại một điểm nếu đồ thị của nó không bị "đứt gãy" tại điểm đó.
+	\end{remark}
+	
+	\subsection{Các tính chất cơ bản}
+	
+	\begin{theorem}\label{thm:sum}
+		Nếu $f$ và $g$ liên tục tại $x_0$ thì $f + g$ cũng liên tục tại $x_0$.
+	\end{theorem}
+	
+	\begin{proof}
+		Giả sử $f$ và $g$ liên tục tại $x_0$. Khi đó:
+		\begin{align}
+			\lim_{x \to x_0} (f + g)(x) &= \lim_{x \to x_0} [f(x) + g(x)] \nonumber \\
+			&= \lim_{x \to x_0} f(x) + \lim_{x \to x_0} g(x) \label{eq:limit-sum} \\
+			&= f(x_0) + g(x_0) \nonumber \\
+			&= (f + g)(x_0) \nonumber
+		\end{align}
+		Vậy $f + g$ liên tục tại $x_0$.
+	\end{proof}
+	
+	\begin{theorem}\label{thm:product}
+		Nếu $f$ và $g$ liên tục tại $x_0$ thì $f \cdot g$ cũng liên tục tại $x_0$.
+	\end{theorem}
+	
+	% ========================================================
+	% PHẦN 3: ĐỊNH LÝ GIÁ TRỊ TRUNG GIAN
+	% ========================================================
+	\section{Định lý giá trị trung gian}
+	
+	\begin{theorem}[Định lý giá trị trung gian]\label{thm:ivt}
+		Cho hàm số $f: [a, b] \to \mathbb{R}$ liên tục trên $[a, b]$. Nếu $f(a) \cdot f(b) < 0$ thì tồn tại $c \in (a, b)$ sao cho:
+		\begin{equation}\label{eq:ivt}
+			f(c) = 0
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}
+		Không mất tính tổng quát, giả sử $f(a) < 0 < f(b)$. Xét tập hợp:
+		\[
+		S = \{x \in [a, b] : f(x) < 0\}
+		\]
+		
+		Ta có $a \in S$ nên $S \neq \emptyset$. Mặt khác, $S$ bị chặn trên bởi $b$. Do đó, theo tiên đề đầy đủ của $\mathbb{R}$, tồn tại $c = \sup S$.
+		
+		Ta chứng minh $f(c) = 0$ bằng phương pháp phản chứng. Giả sử $f(c) \neq 0$.
+		
+		\textbf{Trường hợp 1:} Nếu $f(c) < 0$, do $f$ liên tục tại $c$, tồn tại $\delta > 0$ sao cho $f(x) < 0$ với mọi $x \in (c - \delta, c + \delta) \cap [a, b]$. Điều này mâu thuẫn với $c = \sup S$.
+		
+		\textbf{Trường hợp 2:} Nếu $f(c) > 0$, lập luận tương tự dẫn đến mâu thuẫn.
+		
+		Vậy $f(c) = 0$.
+	\end{proof}
+	
+	% ========================================================
+	% PHẦN 4: VÍ DỤ VÀ ỨNG DỤNG
+	% ========================================================
+	\section{Ví dụ và ứng dụng}
+	
+	\begin{example}\label{ex:polynomial}
+		Xét phương trình $x^3 - x - 1 = 0$. Chứng minh rằng phương trình này có nghiệm trong khoảng $(1, 2)$.
+		
+		\textbf{Giải:} Đặt $f(x) = x^3 - x - 1$. Ta có:
+		\begin{align*}
+			f(1) &= 1^3 - 1 - 1 = -1 < 0 \\
+			f(2) &= 2^3 - 2 - 1 = 5 > 0
+		\end{align*}
+		
+		Vì $f$ là đa thức nên liên tục trên $\mathbb{R}$. Theo Định lý \ref{thm:ivt}, tồn tại $c \in (1, 2)$ sao cho $f(c) = 0$, tức là phương trình có nghiệm trong khoảng $(1, 2)$.
+	\end{example}
+	
+	\begin{example}\label{ex:trigonometric}
+		Chứng minh rằng phương trình $\cos x = x$ có nghiệm trong khoảng $(0, \pi/2)$.
+		
+		\textbf{Giải:} Đặt $g(x) = \cos x - x$. Ta có:
+		\begin{align*}
+			g(0) &= \cos 0 - 0 = 1 > 0 \\
+			g(\pi/2) &= \cos(\pi/2) - \pi/2 = -\pi/2 < 0
+		\end{align*}
+		
+		Hàm $g$ liên tục trên $[0, \pi/2]$ nên theo Định lý \ref{thm:ivt}, tồn tại $c \in (0, \pi/2)$ sao cho $g(c) = 0$, hay $\cos c = c$.
+	\end{example}
+	
+	% ========================================================
+	% PHẦN 5: KẾT LUẬN
+	% ========================================================
+	\section{Kết luận}
+	
+	Trong bài báo này, chúng tôi đã trình bày khái niệm hàm liên tục và các tính chất cơ bản của nó. Định lý giá trị trung gian là một kết quả quan trọng với nhiều ứng dụng trong việc chứng minh sự tồn tại nghiệm của phương trình.
+	
+	Các kết quả này tạo nền tảng cho nhiều lý thuyết toán học cao cấp hơn như vi phân, tích phân và phương trình vi phân.
+	
+	% ========================================================
+	% PHỤ LỤC - FOOTNOTE
+	% ========================================================
+	\vfill
+	\noindent\rule{5cm}{0.4pt}
+	
+	\vspace{0.1cm}
+	
+	\begin{flushleft}
+		\scriptsize \setlength{\baselineskip}{10pt} 
+		
+		\textsuperscript{\ding{73}} Bài báo này được hoàn thành với sự hướng dẫn của TS. Nguyễn Văn B.
+		
+		\hypertarget{cor:star}{\textsuperscript{*}} Tác giả liên hệ.\\
+		\textit{E-mail:} \href{mailto:nguyenvana@tdtu.edu.vn}{nguyenvana@tdtu.edu.vn}
+	\end{flushleft}
+	
+	\newpage
+	\setcounter{page}{2}
+	\pagestyle{fancy}
+	
+	% ========================================================
+	% TÀI LIỆU THAM KHẢO
+	% ========================================================
+	\begin{thebibliography}{99}
+		
+		\small
+		
+		\bibitem{tri2015} Nguyễn Đình Trí, \textit{Giải tích I}, NXB Đại học Quốc gia TP.HCM, 2015.
+		
+		\bibitem{rudin1976} W. Rudin, \textit{Principles of Mathematical Analysis}, 3rd Edition, McGraw-Hill, 1976.
+		
+		\bibitem{apostol1974} T. M. Apostol, \textit{Mathematical Analysis}, 2nd Edition, Addison-Wesley, 1974.
+		
+	\end{thebibliography}
+	
+\end{document}

@@ -1,0 +1,291 @@
+\documentclass[12pt, a4paper, twoside, fleqn]{article}
+
+% ============================================================
+% PACKAGE DECLARATIONS
+% ============================================================
+\usepackage[utf8]{vietnam}
+\usepackage[left=2.00cm, right=2.00cm, top=2.00cm, bottom=2.00cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{fancyhdr}
+\usepackage{doi, cleveref}
+\usepackage[vietnamese,english]{babel}
+\usepackage{pifont}
+\usepackage{titling}
+\usepackage{hyperref}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+
+% ============================================================
+% THEOREM ENVIRONMENTS
+% ============================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{condition}{Condition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% SECTION FORMATTING
+% ============================================================
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}
+	{-3.5ex \@plus -1ex \@minus -.2ex}
+	{2.3ex \@plus.2ex}
+	{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\numberwithin{equation}{section}
+
+% ============================================================
+% CUSTOM COMMANDS (Thêm các lệnh tùy chỉnh nếu cần)
+% ============================================================
+\newcommand{\condref}[1]{\hyperref[#1]{Condition~($\Delta$)}}
+
+% ============================================================
+% HEADER AND FOOTER SETUP
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+
+% Header cho trang lẻ (odd pages)
+\fancyhead[CO]{\scriptsize\itshape [Tên tác giả] / [Tên tạp chí] [Số] ([Năm]) [Trang]}
+\fancyhead[RO]{\scriptsize\thepage}
+
+% Header cho trang chẵn (even pages)
+\fancyhead[CE]{\scriptsize\itshape [Tên tác giả] / [Tên tạp chí] [Số] ([Năm]) [Trang]}
+\fancyhead[LE]{\scriptsize\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+% ============================================================
+% TITLE FORMATTING
+% ============================================================
+\pretitle{\begin{flushleft}\Large\bfseries}
+\posttitle{\end{flushleft}\vspace{0.2cm}}  
+
+\title{[Tiêu đề bài báo của bạn]\textsuperscript{\ding{73}}}
+
+\preauthor{\begin{flushleft}\large\bfseries} 
+\postauthor{\end{flushleft}}
+
+\author{[Tên tác giả 1]\textsuperscript{\protect\hyperlink{aff:a}{a}}, 
+	[Tên tác giả 2]\textsuperscript{\protect\hyperlink{aff:b}{b},\protect\hyperlink{cor:star}{*}}}
+
+\predate{}
+\postdate{}
+\date{}
+
+% ============================================================
+% DOCUMENT BEGIN
+% ============================================================
+\begin{document}
+	
+	\renewcommand{\proofname}{Proof}
+	
+	% ========================================================
+	% TRANG BÌA
+	% ========================================================
+	\begin{titlepage}
+		\pagestyle{empty}
+		\centering
+		
+		\textbf{TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG} \\
+		\textbf{KHOA TOÁN – THỐNG KÊ} \\
+		
+		\vspace{1.5cm}
+		
+		\textbf{\Large TIỂU LUẬN GIỮA KỲ} \\
+		
+		\vspace{0.5cm}
+		
+		Năm học: [Năm học] \\
+		Học kỳ: [Số học kỳ] \\
+		
+		\vspace{1cm}
+		
+		Môn học: [Tên môn học] \\
+		Mã môn học: [Mã môn] \\
+		
+		\vspace{1cm}
+		
+		Họ và tên sinh viên thực hiện: [Họ và tên] \\
+		MSSV: [Mã số sinh viên] \quad Mã đề: [Mã đề] \\
+		Giảng viên giảng dạy: [Tên giảng viên] \\
+		
+		\vfill
+		
+		TP. Hồ Chí Minh, ngày [ngày] tháng [tháng] năm [năm]
+	\end{titlepage}
+	\newpage
+	
+	% ========================================================
+	% LỜI CAM KẾT
+	% ========================================================
+	\pagestyle{empty}
+	\section*{Lời cam kết}
+	– Tiểu luận này được tôi biên soạn lại bằng phần mềm \LaTeX{} với mục đích hoàn thành môn học thực hành \textit{[Tên môn học]}, ngoài ra không còn mục đích nào khác. \\
+	– Tiểu luận này được biên soạn bằng \LaTeX{} dựa trên tài liệu sau:
+	
+	\begin{itemize}
+		\item Tiêu đề: [Tiêu đề bài báo gốc]
+		\item Tác giả: [Tên các tác giả]
+		\item Nguồn: [Tên tạp chí, năm xuất bản, số trang]
+	\end{itemize}
+	
+	\vspace{2cm}
+	
+	\begin{flushright}
+		\begin{tabular}{c}
+			Sinh viên thực hiện \\
+			\vspace{0.5cm} \\
+			[Chữ ký] \\
+			\vspace{0.5cm} \\
+			Họ và tên\\
+			[Họ và tên đầy đủ]
+		\end{tabular}
+	\end{flushright}
+	\newpage
+	
+	% ========================================================
+	% NỘI DUNG CHÍNH
+	% ========================================================
+	\thispagestyle{empty}
+	
+	\maketitle
+	
+	\vspace{0.3cm}
+	
+	% Thông tin affiliation của tác giả
+	\noindent {\footnotesize \textbf{\hypertarget{aff:a}{$^{a}$}} \textit{[Địa chỉ tổ chức 1]}}\\
+	\noindent {\footnotesize \textbf{\hypertarget{aff:b}{$^{b}$}} \textit{[Địa chỉ tổ chức 2]}}
+	
+	\vspace{0.3cm}
+	\noindent\rule{\textwidth}{1pt}
+	
+	\vspace{0.3cm}
+	
+	% ========================================================
+	% PHẦN 1: GIỚI THIỆU
+	% ========================================================
+	\section{Introduction}
+	
+	[Viết phần giới thiệu của bạn ở đây. Có thể bao gồm: bối cảnh nghiên cứu, vấn đề cần giải quyết, mục tiêu của bài báo, cấu trúc bài báo.]
+	
+	Ví dụ về công thức toán học inline: $x^2 + y^2 = r^2$.
+	
+	Ví dụ về công thức toán học display:
+	\begin{equation}\label{eq:example}
+		\int_{a}^{b} f(x) dx = F(b) - F(a)
+	\end{equation}
+	
+	Tham chiếu đến công thức \eqref{eq:example}.
+	
+	% ========================================================
+	% PHẦN 2: PRELIMINARIES/DEFINITIONS
+	% ========================================================
+	\section{Preliminaries}
+	
+	[Trình bày các khái niệm, định nghĩa cơ bản cần thiết cho bài báo.]
+	
+	\begin{definition}\label{def:example}
+		[Nội dung định nghĩa]
+	\end{definition}
+	
+	\begin{lemma}\label{lem:example}
+		[Nội dung bổ đề]
+	\end{lemma}
+	
+	\begin{proof}
+		[Chứng minh]
+	\end{proof}
+	
+	% ========================================================
+	% PHẦN 3: MAIN RESULTS
+	% ========================================================
+	\section{Main Results}
+	
+	[Trình bày các kết quả chính của bài báo.]
+	
+	\begin{theorem}\label{thm:main}
+		[Phát biểu định lý chính]
+	\end{theorem}
+	
+	\begin{proof}
+		[Chứng minh định lý]
+	\end{proof}
+	
+	\begin{remark}\label{rem:example}
+		[Nhận xét về kết quả]
+	\end{remark}
+	
+	% ========================================================
+	% PHẦN 4: EXAMPLES/APPLICATIONS (nếu có)
+	% ========================================================
+	\section{Examples and Applications}
+	
+	[Ví dụ minh họa hoặc ứng dụng của các kết quả]
+	
+	\begin{example}\label{ex:example}
+		[Nội dung ví dụ]
+	\end{example}
+	
+	% ========================================================
+	% PHẦN 5: CONCLUSION
+	% ========================================================
+	\section{Conclusion}
+	
+	[Tóm tắt các kết quả chính, ý nghĩa của nghiên cứu, hướng phát triển trong tương lai.]
+	
+	% ========================================================
+	% PHỤ LỤC - FOOTNOTE
+	% ========================================================
+	\vfill
+	\noindent\rule{5cm}{0.4pt}
+	
+	\vspace{0.1cm}
+	
+	\begin{flushleft}
+		\scriptsize \setlength{\baselineskip}{10pt} 
+		
+		\textsuperscript{\ding{73}} [Thông tin hỗ trợ tài chính hoặc ghi chú đặc biệt nếu có]
+		
+		\hypertarget{cor:star}{\textsuperscript{*}} Corresponding author.\\
+		\textit{E-mail addresses:} \href{mailto:email1@domain.com}{email1@domain.com} ([Tác giả 1]), \href{mailto:email2@domain.com}{email2@domain.com} ([Tác giả 2]).\\ [0.2cm] 
+		[Thông tin bản quyền nếu có]\\
+		\doi{[DOI number nếu có]}
+	\end{flushleft}
+	
+	\newpage
+	\setcounter{page}{2} % Đặt lại số trang nếu cần
+	\pagestyle{fancy}
+	
+	% ========================================================
+	% TÀI LIỆU THAM KHẢO
+	% ========================================================
+	\begin{thebibliography}{99}
+		
+		\small
+		
+		\bibitem{ref1} [Tác giả 1], [Tác giả 2], Tiêu đề bài báo, Tên tạp chí \textbf{Volume} (Issue) (Year) Pages. \doi{DOI}
+		
+		\bibitem{ref2} [Tác giả], Tiêu đề sách, Nhà xuất bản, Năm.
+		
+		\bibitem{ref3} [Thêm các tài liệu tham khảo khác theo format tương tự]
+		
+	\end{thebibliography}
+	
+\end{document}

@@ -3,9 +3,11 @@
 \usepackage[left=2.00cm, right=2.00cm, top=2.00cm, bottom=2.00cm]{geometry}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{fancyhdr}
-\usepackage{hyperref, doi, cleveref}
+\usepackage{doi, cleveref}
 \usepackage[vietnamese,english]{babel}
 \usepackage{pifont}
+\usepackage{titling}
+\usepackage{hyperref}
 \hypersetup{
 	colorlinks=true,
 	linkcolor=blue,
@@ -45,15 +47,28 @@
 
 \renewcommand{\headrulewidth}{0pt}
 
+\pretitle{\begin{flushleft}\Large\bfseries}
+\posttitle{\end{flushleft}\vspace{0.2cm}}  
 
-% ============================================
+\title{Existence and stability of iterative algorithms for the system of nonlinear quasi-mixed equilibrium problems\textsuperscript{\ding{73}}}
+
+\preauthor{\begin{flushleft}\large\bfseries} 
+\postauthor{\end{flushleft}}
+
+\author{Suthep Suantai\textsuperscript{\protect\hyperlink{aff:a}{a}}, 
+	Narin Petrot\textsuperscript{\protect\hyperlink{aff:b}{b},\protect\hyperlink{cor:star}{*}}}
+\predate{}
+\postdate{}
+\date{}
+
+
 
 
 \begin{document}
 	
 	\renewcommand{\proofname}{Proof}
 	
-	% --- Trang bìa ---
+	% Trang bìa 
 	
 	
 	\begin{titlepage}
@@ -91,18 +106,21 @@
 	
 	
 	
-	% --- Lời cam kết ---
+	% Lời cam kết 
 	
 	
 	\pagestyle{empty}
 	\section*{Lời cam kết}
-	– Tiểu luận này được tôi biên soạn lại bằng phần mềm \LaTeX{} với mục đích hoàn thành môn học thực hành Soạn thảo tài liệu khoa học bằng \LaTeX{}, ngoài ra không còn mục đích nào khác. \\
+	– Tiểu luận này được tôi biên soạn lại bằng phần mềm \LaTeX{} với mục đích hoàn thành môn học thực hành \textit{Soạn thảo tài liệu khoa học bằng} \LaTeX{}, ngoài ra không còn mục đích nào khác. \\
 	– Tiểu luận này được biên soạn bằng \LaTeX{} dựa trên tài liệu sau:
+	
 	\begin{itemize}
 		\item Tiêu đề: Existence and stability of iterative algorithms for the system of nonlinear quasi-mixed equilibrium problems
 		\item Tác giả: Suthep Suantai and Narin Petrot
 	\end{itemize}
+	
 	\vspace{2cm}
+	
 	\begin{flushright}
 		\begin{tabular}{c}
 			Sinh viên thực hiện \\
@@ -115,23 +133,20 @@
 	\end{flushright}
 	\newpage
 	
-	% --- Nội dung ---
-	\setcounter{page}{3}
+	
+	
+	% Nội dung 
+	
+	
 	\thispagestyle{empty}
 	
-	% Tiêu đề chính
-	\begin{flushleft}
-		{\Large \textbf{Existence and stability of iterative algorithms for the system of nonlinear quasi-mixed equilibrium problems\textsuperscript{\ding{73}}}}
-	\end{flushleft}
-	\vspace{0.2cm}
 	
-	% Tác giả
-	\noindent {\large \textbf{Suthep Suantai\textsuperscript{\hyperlink{aff:a}{a}}, Narin Petrot\textsuperscript{\hyperlink{aff:b}{b},\hyperlink{cor:star}{*}}}}
+	\maketitle
 	
 	
 	\vspace{0.3cm}
 	
-	% Học vấn
+	
 	\noindent {\footnotesize \textbf{\hypertarget{aff:a}{$^{a}$}} \textit{Department of Mathematics, Faculty of Science, Chiang Mai University, Chiang Mai, 50200, Thailand}}\\
 	\noindent {\footnotesize \textbf{\hypertarget{aff:b}{$^{b}$}} \textit{Department of Mathematics, Faculty of Science, Naresuan University, Phitsanulok, 65000, Thailand}}
 	
